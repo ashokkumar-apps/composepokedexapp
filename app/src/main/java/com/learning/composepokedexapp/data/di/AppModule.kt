@@ -1,4 +1,4 @@
-package com.learning.composepokedexapp.di
+package com.learning.composepokedexapp.data.di
 
 import com.learning.composepokedexapp.data.remote.PokeApi
 import com.learning.composepokedexapp.repository.PokemonRepository
