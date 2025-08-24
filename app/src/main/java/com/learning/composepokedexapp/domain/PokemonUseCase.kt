@@ -1,16 +1,12 @@
 package com.learning.composepokedexapp.domain
 
-import com.learning.composepokedexapp.data.remote.responses.PokemonList
 import com.learning.composepokedexapp.presentation.features.pokemonlist.model.PokemonListItemUIModel
 import com.learning.composepokedexapp.presentation.features.pokemonlist.model.PokemonListUIModel
 import com.learning.composepokedexapp.repository.PokemonRepository
 import com.learning.composepokedexapp.utils.Result
-import dagger.hilt.android.scopes.ActivityScoped
 import java.util.Locale
-import javax.inject.Inject
 
-@ActivityScoped
-class PokemonUseCase @Inject constructor(private val pokemonRepository: PokemonRepository) {
+class PokemonUseCase (private val pokemonRepository: PokemonRepository) {
 
     suspend fun fetchPokemonList(limit : Int, offset: Int) : Result<PokemonListUIModel> {
         val result = pokemonRepository.getPokemonList(limit, offset)

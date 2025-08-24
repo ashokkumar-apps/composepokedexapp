@@ -1,13 +1,11 @@
 package com.learning.composepokedexapp.features.pokemonlist
 
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -47,14 +44,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import coil3.compose.AsyncImage
-import coil3.compose.SubcomposeAsyncImage
-import coil3.request.ImageRequest
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.learning.composepokedexapp.R
-import com.learning.composepokedexapp.data.remote.responses.PokemonList
 import com.learning.composepokedexapp.presentation.features.pokemonlist.model.PokemonListItemUIModel
 import com.learning.composepokedexapp.presentation.features.pokemonlist.viewmodel.PokemonListViewModel
 import com.learning.composepokedexapp.ui.theme.RobotoCondensed
@@ -137,7 +131,7 @@ fun SearchBar(
 fun PokeDexList(
     modifier: Modifier,
     navController: NavController,
-    viewModel: PokemonListViewModel = hiltViewModel()
+    viewModel: PokemonListViewModel = viewModel(factory = PokemonListViewModel.Factory)
 ){
     val pokeDexUIState by viewModel.pokemonListUiStateFlow.collectAsState()
     when(pokeDexUIState) {
@@ -147,8 +141,8 @@ fun PokeDexList(
             navController = navController
         )
 
-        is Result.Error<*> -> TODO()
-        is Result.Loading<*> -> TODO()
+        is Result.Error<*> -> {}
+        is Result.Loading<*> -> {}
     }
 }
 
@@ -157,7 +151,7 @@ fun PokeDexEntry(
     entry: PokemonListItemUIModel,
     navController: NavController,
     modifier: Modifier = Modifier,
-    viewModel: PokemonListViewModel = viewModel()
+    viewModel: PokemonListViewModel = viewModel(factory = PokemonListViewModel.Factory)
 ) {
     val defaultDominantColor = MaterialTheme.colorScheme.surface
     var dominantColor by remember {
@@ -185,20 +179,20 @@ fun PokeDexEntry(
             }
     ) {
         Column {
-            SubcomposeAsyncImage(
+            AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
                     .data(entry.imageUrl)
-                    .target {
-                        viewModel.calculateDominantColor(it) { color ->
-                            dominantColor = color
-                        }
-                    }
                     .build(),
                 contentDescription = entry.pokemonName,
-                modifier = Modifier.size(20.dp).align(Alignment.CenterHorizontally),
-                loading = { CircularProgressIndicator(
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.scale(0.5f)) }
+                modifier = Modifier.size(150.dp).align(Alignment.CenterHorizontally),
+//                onLoading = { CircularProgressIndicator(
+//                        color = MaterialTheme.colorScheme.primary,
+//                        modifier = Modifier.scale(0.5f)) },
+                onSuccess = {
+                    viewModel.calculateDominantColor(it.result.drawable) { color ->
+                        dominantColor = color
+                    }
+                }
             )
             Text(
                 text = entry.pokemonName,

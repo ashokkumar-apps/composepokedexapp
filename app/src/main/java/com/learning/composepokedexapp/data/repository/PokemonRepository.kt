@@ -5,11 +5,9 @@ import com.learning.composepokedexapp.data.remote.responses.Pokemon
 import com.learning.composepokedexapp.data.remote.responses.PokemonList
 import com.learning.composepokedexapp.data.repository.IPokemonRepository
 import com.learning.composepokedexapp.utils.Result
-import dagger.hilt.android.scopes.ActivityScoped
-import javax.inject.Inject
 
-@ActivityScoped // It will live as long as the activity lives
-class PokemonRepository @Inject constructor (
+//@ActivityScoped // It will live as long as the activity lives
+class PokemonRepository (
     private val api: PokeApi
 ) : IPokemonRepository {
 

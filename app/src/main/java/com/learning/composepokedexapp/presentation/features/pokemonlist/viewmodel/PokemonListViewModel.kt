@@ -2,22 +2,24 @@ package com.learning.composepokedexapp.presentation.features.pokemonlist.viewmod
 
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.palette.graphics.Palette
-import coil3.Image
+import com.learning.composepokedexapp.ComposePokedexApplication
 import com.learning.composepokedexapp.domain.PokemonUseCase
 import com.learning.composepokedexapp.presentation.features.pokemonlist.model.PokemonListUIModel
 import com.learning.composepokedexapp.utils.Result
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class PokemonListViewModel @Inject constructor(
+class PokemonListViewModel(
     private val pokemonUseCase: PokemonUseCase) : ViewModel() {
 
         // StateFlow
@@ -39,7 +41,7 @@ class PokemonListViewModel @Inject constructor(
 
 
         // This method returns the dominant color from an image
-        fun calculateDominantColor(drawable: Image, onFinish: (Color) -> Unit) {
+        fun calculateDominantColor(drawable: Drawable, onFinish: (Color) -> Unit) {
             // since Palette API takes BitMap
             val bitmap =  (drawable as BitmapDrawable).bitmap.copy(Bitmap.Config.ARGB_8888, true)
 
@@ -49,4 +51,14 @@ class PokemonListViewModel @Inject constructor(
                 }
             }
         }
+
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[APPLICATION_KEY] as ComposePokedexApplication)
+                val pokemonUseCase = application.appModule.pokemonUseCase
+                PokemonListViewModel(pokemonUseCase)
+            }
+        }
+    }
 }
