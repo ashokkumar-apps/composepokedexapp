@@ -4,6 +4,7 @@ import com.learning.composepokedexapp.presentation.features.pokemonlist.model.Po
 import com.learning.composepokedexapp.presentation.features.pokemonlist.model.PokemonListUIModel
 import com.learning.composepokedexapp.repository.PokemonRepository
 import com.learning.composepokedexapp.utils.Result
+import kotlinx.coroutines.delay
 import java.util.Locale
 
 class PokemonUseCase (private val pokemonRepository: PokemonRepository) {
@@ -12,6 +13,7 @@ class PokemonUseCase (private val pokemonRepository: PokemonRepository) {
         val result = pokemonRepository.getPokemonList(limit, offset)
         when (result) {
             is Result.Success -> {
+                delay(3000)
                 val pokeDexEntries = result.data?.results?.mapIndexed { index, entry ->
                     val number = if (entry.url.endsWith("/")) {
                         entry.url.dropLast(1).takeLastWhile { it.isDigit() }

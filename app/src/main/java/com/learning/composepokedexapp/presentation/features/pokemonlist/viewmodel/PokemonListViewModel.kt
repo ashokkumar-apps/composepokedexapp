@@ -33,7 +33,7 @@ class PokemonListViewModel(
         fun fetchPokeDexData() {
             viewModelScope.launch {
                 _pokemonListUiStateFlow.value = Result.Loading()
-                _pokemonListUiStateFlow.value = pokemonUseCase.fetchPokemonList(20, 20)
+                _pokemonListUiStateFlow.value = pokemonUseCase.fetchPokemonList(20, 1)
             }
         }
 
