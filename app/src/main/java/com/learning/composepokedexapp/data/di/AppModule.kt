@@ -1,6 +1,7 @@
 package com.learning.composepokedexapp.data.di
 
 import com.learning.composepokedexapp.data.remote.PokeApi
+import com.learning.composepokedexapp.domain.PokemonUseCase
 import com.learning.composepokedexapp.repository.PokemonRepository
 import com.learning.composepokedexapp.utils.Constants.BASE_URL
 import dagger.Module
@@ -16,6 +17,12 @@ import javax.inject.Singleton
 class AppModule {
 
     // Letting Hilt know that these are the dependencies needed
+
+    @Singleton
+    @Provides
+    fun providePokemonUseCase(
+        pokemonRepository: PokemonRepository
+    ) = PokemonUseCase(pokemonRepository)
 
     @Singleton
     @Provides

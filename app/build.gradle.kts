@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+//    alias(libs.plugins.kotlin.hilt)
 }
 
 android {
@@ -14,7 +15,6 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -37,6 +37,11 @@ android {
     buildFeatures {
         compose = true
     }
+    packagingOptions {
+        resources {
+            excludes += "/META-INF/gradle/incremental.annotation.processors"
+        }
+    }
 }
 
 dependencies {
@@ -53,7 +58,9 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
 
     // DI
-    implementation(libs.dagger.hilt)
+//    implementation(libs.dagger.hilt)
+//    implementation(libs.hilt.navigation.compose)
+//    implementation(libs.hilt.android.compiler)
 
     // Timber
     implementation(libs.timber.log)
@@ -63,6 +70,9 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.gson.converter)
     implementation(libs.okhttp.logging.interceptor)
+
+    implementation(libs.palette.ktx)
+    implementation(libs.coil.compose)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
